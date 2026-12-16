@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krushna Chavan | Penetration Tester</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <nav>
+    <strong>Krushna<span>Chavan</span></strong>
+    <div>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
+      <a href="#projects">Projects</a><a href="#upload">Upload</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <header id="home">
+    <h1 class="intro"><span class="gradient">Krushna Chavan</span></h1>
+    <p id="typing" data-words="Penetration Tester|Ethical Hacker"></p>
+    <!-- To change your resume, upload a new file named resume.pdf to GitHub -->
+    <a class="cta" id="resumeBtn" href="resume.pdf" download="Krushna_Chavan_Resume.pdf">Download Resume</a>
+  </header>
+
+  <section id="about" class="card wide reveal">
+    <h2>About Me</h2>
+    <p>I am a passionate <b>Penetration Tester and Ethical Hacker</b> with a Bachelor of Computer Applications (B.C.A.) degree from <b>Vidhyadhan College</b> and professional training in Ethical Hacking from <b>Ethas Cyber Security Hub, Chhatrapati Sambhajinagar</b>.</p>
+    <p>I have a strong interest in Cybersecurity, Web Application Security, Penetration Testing, Vulnerability Assessment, and Vulnerability Management. I am particularly curious about understanding how cyber threats emerge, how attackers exploit security weaknesses, and how these vulnerabilities can be identified, analyzed, and mitigated.</p>
+    <p>I have hands-on experience with various cybersecurity tools, including <b>Nmap, Burp Suite, Metasploit Framework, John the Ripper, OWASP ZAP, Wireshark, Kali Linux, and Nessus</b>.</p>
+    <p>During my practical learning and security testing activities, I have successfully identified several potential security vulnerabilities, including <b>SQL Injection (MySQLi), Authentication Bypass, HTML Injection, Boolean-Based Blind SQL Injection, Time-Based Blind SQL Injection, DOM-Based vulnerabilities, UNION-Based SQL Injection, and Missing Rate Limiting</b>.</p>
+    <p>I am a continuous learner who enjoys exploring new technologies, understanding emerging cyber threats, and improving my technical skills. My goal is to strengthen my expertise in offensive security, contribute to identifying and mitigating security vulnerabilities, and help organizations build more secure digital environments.</p>
+    <p><b>I believe that understanding how attacks work is the first step toward building stronger defenses.</b></p>
+  </section>
+
+  <section id="skills" class="card wide reveal">
+    <h2>Skills</h2>
+    <h3>Areas</h3>
+    <ul class="tags">
+      <li>Web Application Security</li><li>Penetration Testing</li>
+      <li>Vulnerability Assessment</li><li>Vulnerability Management</li>
+    </ul>
+    <h3>Tools</h3>
+    <ul class="tags">
+      <li>Nmap</li><li>Burp Suite</li><li>Metasploit Framework</li><li>John the Ripper</li>
+      <li>OWASP ZAP</li><li>Wireshark</li><li>Kali Linux</li><li>Nessus</li>
+    </ul>
+  </section>
+
+  <section id="projects" class="card wide reveal center">
+    <h2>Featured Projects</h2>
+    <p class="soon gradient">COMING SOON</p>
+  </section>
+
+  <section id="upload" class="card reveal">
+    <h2>Send me a file</h2>
+    <p class="hint">Only .html files, up to 5 MB.</p>
+    <form id="uploadForm">
+      <label for="name">Your name</label>
+      <input type="text" id="name" required maxlength="60">
+
+      <label for="email">Your email</label>
+      <input type="email" id="email" required maxlength="100">
+
+      <label for="code">Upload code (leave empty if you were not given one)</label>
+      <input type="password" id="code">
+
+      <label for="file">HTML file</label>
+      <input type="file" id="file" accept=".html,.htm" required>
+
+      
+
+      <button type="submit" id="submitBtn">Submit file</button>
+      <p id="status" role="status"></p>
+    </form>
+  </section>
+
+  <section id="contact" class="card reveal">
+    <h2>Get in Touch</h2>
+    <form id="contactForm">
+      <label for="subject">Subject</label>
+      <input type="text" id="subject" required>
+      <label for="message">Message</label>
+      <textarea id="message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+      <p class="hint">This opens Gmail with your message ready to send.</p>
+    </form>
+    <p class="links">
+      <a href="mailto:krushnachavan8806@gmail.com">krushnachavan8806@gmail.com</a>
+      <a href="https://www.linkedin.com/in/krushna-chavan-19ba82446/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/krushna8806" target="_blank" rel="noopener">GitHub</a>
+    </p>
+  </section>
+
+  <script src="script.js"></script>
+  <script src="effects.js"></script>
+  <script src="portfolio.js"></script>
+</body>
+</html>
