@@ -1,21 +1,23 @@
 // "My Discovered Bugs" login.
-// The username, password and Drive link are NOT in this file on purpose.
-// They live in Google Apps Script (bugs-login.gs), where visitors cannot read them.
+// Everything is checked in the browser, so anyone who reads this file
+// can see the login and the Drive link.
 (() => {
-  // STEP: paste the web app URL of your bugs-login script between the quotes
-  const LOGIN_URL = "https://script.google.com/macros/s/AKfycbzzdC4HvFzF_v-5rNBzJO-oLGS60fZYErxzL52ZR3fBPbYkMnqmEd3fUI4bN-tHXWgSYQ/exec";
+  const USERNAME = "bug";
+  const PASSWORD = "ethicAl";
+  const DRIVE_LINK = "https://drive.google.com/drive/folders/1j-oeHzD0G4mTmecJEO9IHpE7eVfWsSIT?usp=drive_link";
+  const MAX_TRIES = 5;
+  const WINDOW_MS = 5 * 60 * 1000;
+  const LOCK_MS = 30 * 60 * 1000;
 
   const $ = id => document.getElementById(id);
   const dialog = $("bugsDialog"), form = $("bugsForm"), status = $("bugsStatus");
   const submit = $("bugsSubmit"), link = $("bugsLink");
-  let timer, busy = false;
+  let timer;
 
-  // Storage can be blocked in some browsers, so never let it break the page
-  const load = key => { try { return localStorage.getItem(key); } catch { return null; } };
-  const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-
-  const visitor = load("bugsVisitor") || Date.now().toString(36) + Math.random().toString(36).slice(2);
-  save("bugsVisitor", visitor);
+  // Storage can be blocked in some browsers, so keep a copy in memory too
+  const memory = {};
+  const load = key => { try { return localStorage.getItem(key) || memory[key]; } catch { return memory[key]; } };
+  const save = (key, value) => { memory[key] = String(value); try { localStorage.setItem(key, value); } catch {} };
 
   function show(message, ok) {
     status.textContent = message;
@@ -31,7 +33,7 @@
       show(`Too many wrong attempts. Try again in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, "0")}`);
       timer = setTimeout(countdown, 1000);
     } else {
-      submit.disabled = busy;
+      submit.disabled = false;
       if (status.textContent.startsWith("Too many")) show("");
     }
   }
@@ -48,37 +50,31 @@
     show("");
   });
 
-  form.addEventListener("submit", async event => {
+  form.addEventListener("submit", event => {
     event.preventDefault();
-    if (busy || submit.disabled) return;
-    if (!LOGIN_URL.startsWith("https://")) return show("Setup not finished: add the login URL in bugs.js.");
+    if (submit.disabled) return;
+    const now = Date.now();
+    if (Number(load("bugsLockedUntil")) > now) return countdown();
 
-    busy = submit.disabled = true;
-    show("Checking...", true);
-    try {
-      const response = await fetch(LOGIN_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ username: $("bugsUser").value.trim(), password: $("bugsPass").value, visitor })
-      });
-      const result = await response.json();
-      busy = submit.disabled = false;
+    if ($("bugsUser").value.trim() === USERNAME && $("bugsPass").value === PASSWORD) {
+      link.href = DRIVE_LINK;
+      link.hidden = false;
+      form.hidden = true;
+      return show("Login successful.", true);
+    }
 
-      if (result.ok) {
-        link.href = result.link;
-        link.hidden = false;
-        form.hidden = true;
-        show("Login successful.", true);
-      } else if (result.wait) {
-        save("bugsLockedUntil", Date.now() + result.wait * 1000);
-        countdown();
-      } else {
-        $("bugsPass").value = "";
-        show(`Wrong username or password. Attempts left: ${result.left}`);
-      }
-    } catch {
-      busy = submit.disabled = false;
-      show("Could not reach the login server. Please try again.");
+    let fails = [];
+    try { fails = JSON.parse(load("bugsFails")) || []; } catch {}
+    fails = fails.filter(time => now - time < WINDOW_MS).concat(now);
+    $("bugsPass").value = "";
+
+    if (fails.length >= MAX_TRIES) {
+      save("bugsFails", "[]");
+      save("bugsLockedUntil", now + LOCK_MS);
+      countdown();
+    } else {
+      save("bugsFails", JSON.stringify(fails));
+      show(`Wrong username or password. Attempts left: ${MAX_TRIES - fails.length}`);
     }
   });
 })();
