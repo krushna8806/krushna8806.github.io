@@ -86,3 +86,13 @@ textarea { font-family: inherit; resize: vertical; }
 .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .links a { color: #22d3ee; overflow-wrap: anywhere; }
 section { scroll-margin-top: 110px; }
+#bugStatus { font-weight: 600; color: #f87171; }
+#bugStatus:empty { display: none; }
+#bugView img, #bugView video { display: block; width: 100%; margin: 10px 0 18px; border-radius: 10px; }
+#bugView p.text { white-space: pre-wrap; }
+#bugView button.item { text-align: left; border-radius: 12px; margin-top: 10px; }
+#bugView button.back { width: auto; margin: 0 10px 10px 0; padding: 8px 20px; }
+#findDialog { width: calc(100% - 24px); max-width: 420px; margin: auto; color: inherit; background: #14112f; }
+#findDialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+#findStatus { font-weight: 600; color: #f87171; }
+#findbugs button { width: auto; }
