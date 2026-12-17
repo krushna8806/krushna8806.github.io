@@ -1,5 +1,6 @@
 // STEP: paste your Google Apps Script web app URL between the quotes
-const SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzzdC4HvFzF_v-5rNBzJO-oLGS60fZYErxzL52ZR3fBPbYkMnqmEd3fUI4bN-tHXWgSYQ/exec
+";
 
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
