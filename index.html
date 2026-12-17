@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krushna Chavan | Penetration Tester</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+#findDialog { width: calc(100% - 24px); max-width: 420px; margin: auto; color: inherit; background: #14112f; }
+#findDialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
+#findStatus { font-weight: 600; color: #f87171; }
+#findbugs button { width: auto; }
+  </style>
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -21,6 +27,7 @@
     <p id="typing" data-words="Penetration Tester|Ethical Hacker"></p>
     <!-- To change your resume, upload a new file named resume.pdf to GitHub -->
     <a class="cta" id="resumeBtn" href="resume.pdf">Resume</a>
+    <button type="button" class="cta" id="topBugBtn" style="width:auto;margin-top:14px">My Discovered Bugs</button>
   </header>
 
   <section id="about" class="card wide reveal">
@@ -129,6 +136,48 @@
   <script src="effects.js"></script>
   <script src="portfolio.js"></script>
   <script src="bugs.js"></script>
-  <script src="findbugs.js"></script>
+  <script>
+// "Find my bugs" popup. Google Apps Script checks the login and holds the link.
+// SCRIPT_URL comes from script.js
+(() => {
+  const dialog = document.getElementById("findDialog");
+  const form = document.getElementById("findForm");
+  const message = document.getElementById("findStatus");
+  const submit = document.getElementById("findSubmit");
+
+  ["findBtn", "topBugBtn"].forEach(id =>
+    document.getElementById(id).addEventListener("click", () => dialog.showModal()));
+  document.getElementById("findCancel").addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => {
+    form.reset();
+    message.textContent = "";
+  });
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    submit.disabled = true;
+    message.textContent = "Checking...";
+    try {
+      if (!SCRIPT_URL.startsWith("https://")) throw new Error("Setup not finished.");
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          action: "login",
+          user: document.getElementById("findUser").value,
+          password: document.getElementById("findPass").value
+        })
+      });
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.message);
+      if (!result.link) throw new Error("The link is not set up yet.");
+      if (dialog.open) window.location.assign(result.link);
+    } catch (error) {
+      message.textContent = error.message;
+    }
+    submit.disabled = false;
+  });
+})();
+  </script>
 </body>
 </html>
