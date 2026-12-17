@@ -5,12 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Krushna Chavan | Penetration Tester</title>
   <link rel="stylesheet" href="style.css">
-  <style>
-#findDialog { width: calc(100% - 24px); max-width: 420px; margin: auto; color: inherit; background: #14112f; }
-#findDialog::backdrop { background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); }
-#findStatus { font-weight: 600; color: #f87171; }
-#findbugs button { width: auto; }
-  </style>
 </head>
 <body>
   <canvas id="particles" aria-hidden="true"></canvas>
@@ -18,7 +12,7 @@
     <strong>Krushna<span>Chavan</span></strong>
     <div>
       <a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a>
-      <a href="#projects">Projects</a><a href="#findbugs">My Discovered Bugs</a><a href="#bugs">Bug Findings</a><a href="#upload">Upload</a><a href="#contact">Contact</a>
+      <a href="#projects">Projects</a><a href="#upload">Upload</a><a href="#contact">Contact</a>
     </div>
   </nav>
 
@@ -26,8 +20,10 @@
     <h1 class="intro"><span class="gradient">Krushna Chavan</span></h1>
     <p id="typing" data-words="Penetration Tester|Ethical Hacker"></p>
     <!-- To change your resume, upload a new file named resume.pdf to GitHub -->
-    <a class="cta" id="resumeBtn" href="resume.pdf">Resume</a>
-    <button type="button" class="cta" id="topBugBtn" style="width:auto;margin-top:14px">My Discovered Bugs</button>
+    <div class="buttons">
+      <a class="cta" id="resumeBtn" href="resume.pdf" download="Krushna_Chavan_Resume.pdf">Download Resume</a>
+      <button type="button" class="cta" id="bugsBtn">My Discovered Bugs</button>
+    </div>
   </header>
 
   <section id="about" class="card wide reveal">
@@ -57,39 +53,6 @@
   <section id="projects" class="card wide reveal center">
     <h2>Featured Projects</h2>
     <p class="soon gradient">COMING SOON</p>
-  </section>
-
-  <section id="findbugs" class="card wide reveal center">
-    <h2>My Discovered Bugs</h2>
-    <p class="hint">My bug reports are private. Log in to open them.</p>
-    <button type="button" class="cta" id="findBtn">View my discovered bugs</button>
-  </section>
-
-  <dialog id="findDialog" class="card">
-    <form id="findForm">
-      <h2>Log in</h2>
-      <label for="findUser">User name</label>
-      <input type="text" id="findUser" required autocomplete="off">
-      <label for="findPass">Password</label>
-      <input type="password" id="findPass" required autocomplete="off">
-      <button type="submit" id="findSubmit">Open</button>
-      <button type="button" id="findCancel">Cancel</button>
-      <p id="findStatus" role="status"></p>
-    </form>
-  </dialog>
-
-  <section id="bugs" class="card wide reveal">
-    <h2>Bug Findings</h2>
-    <form id="loginForm">
-      <p class="hint">Private section. Log in to view my findings.</p>
-      <label for="bugUser">User name</label>
-      <input type="text" id="bugUser" required autocomplete="off">
-      <label for="bugPass">Password</label>
-      <input type="password" id="bugPass" required autocomplete="off">
-      <button type="submit" id="loginBtn">Log in</button>
-    </form>
-    <p id="bugStatus" role="status"></p>
-    <div id="bugView"></div>
   </section>
 
   <section id="upload" class="card reveal">
@@ -132,52 +95,23 @@
     </p>
   </section>
 
+  <dialog id="bugsDialog" aria-labelledby="bugsTitle">
+    <button type="button" id="bugsClose" aria-label="Close">&times;</button>
+    <h2 id="bugsTitle">My Discovered Bugs</h2>
+    <form id="bugsForm">
+      <label for="bugsUser">Username</label>
+      <input type="text" id="bugsUser" required autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="bugsPass">Password</label>
+      <input type="password" id="bugsPass" required>
+      <button type="submit" id="bugsSubmit">Log in</button>
+    </form>
+    <p id="bugsStatus" role="status"></p>
+    <a class="cta" id="bugsLink" target="_blank" rel="noopener noreferrer" hidden>Open my Google Drive</a>
+  </dialog>
+
   <script src="script.js"></script>
   <script src="effects.js"></script>
   <script src="portfolio.js"></script>
   <script src="bugs.js"></script>
-  <script>
-// "Find my bugs" popup. Google Apps Script checks the login and holds the link.
-// SCRIPT_URL comes from script.js
-(() => {
-  const dialog = document.getElementById("findDialog");
-  const form = document.getElementById("findForm");
-  const message = document.getElementById("findStatus");
-  const submit = document.getElementById("findSubmit");
-
-  ["findBtn", "topBugBtn"].forEach(id =>
-    document.getElementById(id).addEventListener("click", () => dialog.showModal()));
-  document.getElementById("findCancel").addEventListener("click", () => dialog.close());
-  dialog.addEventListener("close", () => {
-    form.reset();
-    message.textContent = "";
-  });
-
-  form.addEventListener("submit", async event => {
-    event.preventDefault();
-    submit.disabled = true;
-    message.textContent = "Checking...";
-    try {
-      if (!SCRIPT_URL.startsWith("https://")) throw new Error("Setup not finished.");
-      const response = await fetch(SCRIPT_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({
-          action: "login",
-          user: document.getElementById("findUser").value,
-          password: document.getElementById("findPass").value
-        })
-      });
-      const result = await response.json();
-      if (!result.ok) throw new Error(result.message);
-      if (!result.link) throw new Error("The link is not set up yet.");
-      if (dialog.open) window.location.assign(result.link);
-    } catch (error) {
-      message.textContent = error.message;
-    }
-    submit.disabled = false;
-  });
-})();
-  </script>
 </body>
 </html>
