@@ -3,7 +3,7 @@
 // They live in Google Apps Script (bugs-login.gs), where visitors cannot read them.
 (() => {
   // STEP: paste the web app URL of your bugs-login script between the quotes
-  const LOGIN_URL = "PASTE_YOUR_LOGIN_WEB_APP_URL_HERE";
+  const LOGIN_URL = "https://script.google.com/macros/s/AKfycbzzdC4HvFzF_v-5rNBzJO-oLGS60fZYErxzL52ZR3fBPbYkMnqmEd3fUI4bN-tHXWgSYQ/exec";
 
   const $ = id => document.getElementById(id);
   const dialog = $("bugsDialog"), form = $("bugsForm"), status = $("bugsStatus");
